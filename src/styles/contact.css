@@ -1,0 +1,127 @@
+/* Contact. Shares the poured headline and dark hero with About (about.css).
+   Ways to reach us are set big and fill with molten steel on hover; the two
+   addresses are joined by a line that billets travel along. */
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Hero ---------- */
+.ct-hero { min-height: 92svh; }
+.ct-clock { border-left: 2px solid var(--heat); padding-left: 20px; }
+.ct-clock-k { font-size: .85rem; color: #93A0A5; }
+.ct-clock-v { font-size: clamp(3rem, 6.4vw, 5.6rem); font-weight: 900; font-stretch: 125%; line-height: 1; color: var(--heat); text-shadow: 0 0 .4em rgba(245, 150, 18, .35); margin: 4px 0 8px; }
+.ct-clock-v small { font-size: .36em; color: var(--glow); margin-left: .2em; vertical-align: .95em; font-stretch: 110%; }
+.ct-clock-d { color: #B7C0C3; font-size: .95rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .ct-colon { animation: colon 1s steps(1) infinite; }
+}
+@keyframes colon { 50% { opacity: .25; } }
+
+/* ---------- Channels ---------- */
+.ct-ch { background: var(--paper); }
+.ct-ch-h { color: var(--ink-2); margin-bottom: 18px; }
+.ch-list { list-style: none; margin: 0; padding: 0; border-bottom: 2px solid var(--ink); }
+.ch { position: relative; overflow: hidden; border-top: 2px solid var(--ink); }
+.ch::before {
+  content: ""; position: absolute; inset: 0; transform: scaleX(0); transform-origin: right;
+  background: linear-gradient(90deg, #C2410C, #F59612 45%, #FFC864 80%, #FFF4D6);
+  transition: transform .75s var(--e-out);
+}
+.ch::after {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 244, 214, .75), transparent 70%);
+}
+.ch:hover::before, .ch:focus-within::before { transform: scaleX(1); transform-origin: left; }
+.ch.is-pointing:hover::after { opacity: 1; }
+.ch-link {
+  position: relative; z-index: 1; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; align-items: center; gap: 16px 28px;
+  padding: clamp(22px, 3.2vw, 40px) 0; color: var(--ink); text-decoration: none; transition: padding .6s var(--e-out);
+}
+.ch-link:focus-visible { outline: none; }
+.ch-k { font-weight: 650; font-stretch: 110%; color: var(--ink-2); transition: color .4s; }
+.ch-v { font-size: clamp(1.55rem, 4.6vw, 3.7rem); font-weight: 850; font-stretch: 100%; letter-spacing: -.02em; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: font-stretch .6s var(--e-out); }
+.ch-go { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--ink); transition: transform .5s var(--e-out), background .3s, color .3s; }
+.ch-go .ico { width: 20px; height: 20px; }
+.ch:hover .ch-link, .ch:focus-within .ch-link { padding-left: 20px; }
+.ch:hover .ch-k, .ch:focus-within .ch-k { color: var(--ink); }
+.ch:hover .ch-v, .ch:focus-within .ch-v { font-stretch: 112%; }
+.has-copy .ch-v { padding-right: 110px; }
+.ch:hover .ch-go, .ch:focus-within .ch-go { background: var(--ink); color: var(--heat); transform: rotate(-45deg); }
+.ch-link:focus-visible .ch-v { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.ch-copy {
+  position: absolute; z-index: 2; right: 80px; top: 50%; transform: translateY(-50%);
+  font: inherit; font-size: .9rem; font-weight: 650; color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 16px; transition: background .25s, color .25s;
+}
+.ch-copy:hover { background: var(--ink); color: var(--paper); }
+
+/* sparks */
+.burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.burst i {
+  position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%;
+  background: #FFE7A8; box-shadow: 0 0 6px #F59612, 0 0 12px #C2410C;
+  animation: spark .75s cubic-bezier(.15, .7, .3, 1) both;
+}
+@keyframes spark {
+  0% { transform: translate(0, 0) scale(calc(var(--s) * 1.6)); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 22px)) scale(.2); opacity: 0; }
+}
+
+/* ---------- Route between the two addresses ---------- */
+.route { background: var(--mill-2); color: var(--zinc); overflow: hidden; }
+.route-map { position: relative; }
+.route-map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.route-track { fill: none; stroke: rgba(236, 238, 237, .16); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+.route-flow { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 70 34; filter: drop-shadow(0 0 6px rgba(245, 150, 18, .7)); opacity: .9; }
+@media (prefers-reduced-motion: no-preference) {
+  .route-flow { animation: route-flow 1.4s linear infinite; }
+  .route-pulse { animation: route-pulse 2.4s ease-out infinite; }
+}
+@keyframes route-flow { to { stroke-dashoffset: 104; } }
+@keyframes route-pulse { from { transform: scale(.45); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.route-billet { fill: #FFC864; stroke: #FFF4D6; stroke-width: 1.5; }
+.route-order { fill: var(--zinc); }
+.route-node circle:last-child { fill: var(--mill-2); stroke: var(--zinc); stroke-width: 3; }
+.route-node-hot circle:last-child { fill: var(--heat); stroke: #FFF4D6; }
+.route-pulse { fill: none; stroke: rgba(236, 238, 237, .45); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+.route-node-hot .route-pulse { stroke: rgba(245, 150, 18, .7); }
+.route-label { font-family: var(--f); font-size: 17px; font-weight: 700; font-stretch: 112%; fill: #B7C0C3; }
+.route-label-hot { fill: var(--glow); }
+.route-legend { list-style: none; margin: 4px 0 0; padding: 0; display: flex; justify-content: center; gap: 28px; color: #93A0A5; font-size: .9rem; }
+.route-legend li { display: flex; align-items: center; gap: 8px; }
+.route-legend i { display: block; }
+.lg-steel { width: 12px; height: 12px; border-radius: 2px; background: #FFC864; box-shadow: 0 0 8px #F59612; }
+.lg-order { width: 8px; height: 8px; border-radius: 50%; background: var(--zinc); }
+.route-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 8vw, 140px); margin-top: clamp(28px, 4vw, 48px); }
+.place { border-top: 2px solid rgba(236, 238, 237, .3); padding-top: 22px; }
+.place-hot { border-top-color: var(--heat); }
+.place-k { font-size: .9rem; color: #93A0A5; }
+.place-name { font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 800; font-stretch: 118%; letter-spacing: -.015em; line-height: 1.05; margin: 4px 0 12px; }
+.place address { font-style: normal; color: #B7C0C3; max-width: 40ch; margin-bottom: 22px; }
+.place-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.place .link { color: var(--glow); }
+.place-copy {
+  position: relative; font: inherit; font-size: .9rem; font-weight: 650; color: var(--zinc);
+  border: 1.5px solid rgba(236, 238, 237, .4); border-radius: 999px; padding: 6px 16px; transition: border-color .25s, background .25s, color .25s;
+}
+.place-copy:hover { border-color: var(--zinc); background: var(--zinc); color: var(--ink); }
+
+/* ---------- End ---------- */
+.ct-end { background: var(--paper); }
+.ct-end-in { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; }
+.ct-end .lead { margin: 0; }
+.ct-end-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 700px) {
+  .ch-link { grid-template-columns: minmax(0, 1fr) auto; padding-top: 18px; }
+  .ch-k { grid-column: 1 / -1; }
+  .ch-go { width: 44px; height: 44px; }
+  .ch-copy { top: 14px; right: 0; transform: none; padding: 4px 12px; font-size: .82rem; }
+  .has-copy .ch-v { padding-right: 0; }
+  .ch-v { font-size: clamp(1.2rem, 6.2vw, 2rem); white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+  .route-map { margin-inline: calc(var(--gut) * -.5); }
+  .route-label { font-size: 34px; }
+  .route-node circle:last-child { r: 18px; }
+  .ch:hover .ch-link, .ch:focus-within .ch-link { padding-left: 10px; }
+  .route-cards { grid-template-columns: minmax(0, 1fr); }
+  .route-legend { justify-content: flex-start; }
+}

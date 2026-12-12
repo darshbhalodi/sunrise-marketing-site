@@ -1,0 +1,26 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800" role="img" aria-label="Plant Exterior / Melting Shop">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EAE8E2"/>
+      <stop offset="100%" stop-color="#E0DDD5"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E2326" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="800" fill="url(#g)"/>
+  <rect width="1000" height="800" fill="url(#grid)"/>
+    <g stroke="#1E2326" stroke-opacity="0.14" stroke-width="1.2" fill="none">
+    <rect x="220" y="180" width="560" height="320"/>
+    <line x1="220" y1="340" x2="780" y2="340"/>
+    <line x1="406" y1="180" x2="406" y2="500"/>
+    <line x1="593" y1="180" x2="593" y2="500"/>
+    <circle cx="500" cy="340" r="64" stroke="#E8890F" stroke-opacity="0.35"/>
+  </g>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+    <rect x="28" y="714" width="28" height="2" fill="#E8890F" opacity="0.85"/>
+    <text x="28" y="738" fill="#1E2326" fill-opacity="0.52" font-size="11" letter-spacing="2.2" font-weight="500">PHOTO SLOT 02 · COMPANY</text>
+    <text x="28" y="760" fill="#1E2326" fill-opacity="0.86" font-size="15" font-weight="500">Plant Exterior / Melting Shop</text>
+    <text x="28" y="779" fill="#1E2326" fill-opacity="0.50" font-size="12">Real architectural photograph · 5:4 · Straight verticals</text>
+  </g>
+</svg>

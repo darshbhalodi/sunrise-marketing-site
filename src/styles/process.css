@@ -1,0 +1,79 @@
+/* Process.
+   One heat, followed down the page. The sticky core is the steel itself and changes shape
+   with each stage; its colour comes from the temperature (--c) and its glow from --g. */
+
+.pr-hero { min-height: 86svh; }
+.pr-title { font-size: clamp(2.4rem, 9vw, 7.6rem); }
+.pr-down { justify-self: end; align-self: end; color: var(--zinc); font-weight: 650; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
+.pr-down::after { content: ""; width: 2px; height: 46px; background: linear-gradient(var(--heat), transparent); }
+.pr-down:hover { color: var(--glow); }
+
+/* ---------- The run: a pinned 3D melt shop, stage cards scrolling over it ---------- */
+.run { --c: #FFF6E0; --g: 1; position: relative; background: #0c1012; color: var(--zinc); padding: clamp(72px, 10vw, 130px) 0 clamp(48px, 6vw, 80px); }
+.run-head { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(24px, 4vw, 48px); }
+.run-head .h2, .run-head .lead-dim { margin: 0; }
+.run-fine { position: relative; color: #8C989C; margin-top: 24px; }
+
+.run-track { position: relative; }
+.run-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(60% 50% at 60% 55%, #1b1512, #0c1012); }
+.forge, .forge canvas { position: absolute; inset: 0; }
+.run-stage::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(12, 16, 18, .78), rgba(12, 16, 18, .25) 42%, transparent 62%),
+    linear-gradient(180deg, #0c1012, transparent 14%, transparent 86%, #0c1012);
+}
+.run-hud { position: absolute; z-index: 2; right: var(--gut); bottom: 7vh; width: min(320px, 36vw); display: grid; gap: 6px; text-align: right; }
+.core-stage { margin: 0; font-weight: 800; font-size: 1rem; color: var(--zinc); }
+.core-stage small { color: #8C989C; font-weight: 500; }
+.core-temp { margin: 0; font-size: clamp(2.6rem, 5.4vw, 4.8rem); font-weight: 900; font-stretch: 118%; line-height: 1; color: var(--c); text-shadow: 0 0 calc(var(--g) * 30px) var(--c); transition: color .3s; }
+.core-temp small { font-size: .42em; margin-left: .15em; font-weight: 700; }
+.core-where { margin: 0; color: #B7C0C3; }
+.core-gauge { height: 4px; margin-top: 6px; background: rgba(255, 255, 255, .1); border-radius: 2px; overflow: hidden; }
+.core-gauge i { display: block; height: 100%; background: linear-gradient(90deg, #5E686D, var(--c)); box-shadow: 0 0 10px var(--c); transform-origin: left; transition: transform .3s; }
+
+.run-steps { position: relative; z-index: 1; list-style: none; margin-block: -100svh 0; }
+.run-step { min-height: 100svh; display: flex; align-items: center; }
+.run-card {
+  max-width: 440px; padding: 26px 28px 28px; border-left: 2px solid var(--sc);
+  /* solid tint, not backdrop blur: blurring a canvas that redraws every frame is what made scrolling stutter */
+  background: rgba(12, 16, 18, .74);
+  opacity: .25; transform: translateY(24px); transition: opacity .5s, transform .6s var(--e-out);
+}
+.run-step.is-on .run-card { opacity: 1; transform: none; }
+.run-n { display: block; font-size: clamp(3.4rem, 6vw, 5.4rem); font-weight: 900; font-stretch: 125%; line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--sc); margin-bottom: 14px; }
+.run-t { font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 800; font-stretch: 114%; line-height: 1.05; margin: 0 0 10px; }
+.run-meta { margin: 0 0 12px; color: var(--sc); font-weight: 600; filter: brightness(1.15); }
+.run-step:nth-child(n+6) .run-meta { color: #B7C0C3; filter: none; }
+.run-d { margin: 0; color: #C3CBCE; font-size: 1.02rem; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .run-card { transition: none; transform: none; } }
+
+/* ---------- What leaves the yard ---------- */
+.yard-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.yard-item {
+  display: grid; gap: 4px; padding: 16px 18px 18px; height: 100%; border-radius: 4px; background: var(--paper); color: var(--ink);
+  text-decoration: none; border: 1px solid var(--line); transition: transform .4s var(--e-out), border-color .4s;
+}
+.yard-item:hover { transform: translateY(-4px); border-color: var(--heat); }
+.yard-item:focus-visible { outline: 3px solid var(--heat); outline-offset: 2px; }
+.yard-shot { height: 96px; margin-bottom: 10px; }
+.yard-name { font-weight: 750; font-stretch: 112%; font-size: 1.1rem; }
+.yard-range { color: var(--ink-2); font-size: .9rem; }
+
+/* ---------- Small screens: readout at the top, cards at the bottom ---------- */
+@media (max-width: 900px) {
+  .run-head { grid-template-columns: minmax(0, 1fr); }
+  .run-stage::after { background: linear-gradient(180deg, #0c1012, transparent 22%, transparent 45%, rgba(12, 16, 18, .85) 80%); }
+  .run-hud { top: calc(var(--head-h) + 10px); bottom: auto; left: var(--gut); right: var(--gut); width: auto; grid-template-columns: auto 1fr; align-items: baseline; text-align: left; column-gap: 14px; }
+  .core-stage { grid-row: 1; }
+  .core-temp { font-size: 2.2rem; grid-column: 2; grid-row: 1; }
+  .core-where { grid-column: 1 / -1; font-size: .9rem; }
+  .core-gauge { grid-column: 1 / -1; }
+  .run-step { align-items: flex-end; padding-bottom: 5svh; }
+  .run-card { max-width: none; padding: 20px 20px 22px; background: rgba(12, 16, 18, .78); }
+  .run-n { font-size: 2.8rem; margin-bottom: 8px; }
+  .run-d { font-size: .96rem; }
+}
+@media (max-width: 560px) {
+  .pr-title { font-size: 10.4vw; font-stretch: 112%; }
+  .ab-hero-foot .pr-down { justify-self: start; }
+}
